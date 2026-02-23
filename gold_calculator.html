@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Gold Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Smart Gold Calculator</h2>
+
+    <input type="number" id="rate" placeholder="24K Rate per gram">
+
+    <input type="number" id="weight" placeholder="Weight (grams)">
+
+    <select id="karat">
+        <option value="24">24K</option>
+        <option value="22">22K</option>
+        <option value="20">20K</option>
+        <option value="18">18K</option>
+        <option value="14">14K</option>
+    </select>
+
+    <select id="chargeType">
+        <option value="none">No Charges</option>
+        <option value="percent">Percentage (%)</option>
+        <option value="pergram">Per Gram (₹)</option>
+        <option value="fixed">Fixed Amount (₹)</option>
+    </select>
+
+    <input type="number" id="charges" placeholder="Charges">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function calculate() {
+
+    let rate24k = parseFloat(document.getElementById("rate").value);
+    let weight = parseFloat(document.getElementById("weight").value);
+    let karat = parseFloat(document.getElementById("karat").value);
+    let chargeType = document.getElementById("chargeType").value;
+    let charges = parseFloat(document.getElementById("charges").value) || 0;
+
+    if (!rate24k || !weight) {
+        alert("Enter Rate & Weight");
+        return;
+    }
+
+    let purityFactor = karat / 24;
+    let finalRate = rate24k * purityFactor;
+    let goldValue = finalRate * weight;
+
+    let makingCharges = 0;
+
+    if (chargeType === "percent")
+        makingCharges = (goldValue * charges) / 100;
+
+    else if (chargeType === "pergram")
+        makingCharges = weight * charges;
+
+    else if (chargeType === "fixed")
+        makingCharges = charges;
+
+    let subtotal = goldValue + makingCharges;
+    let gst = subtotal * 0.03;
+    let finalAmount = subtotal + gst;
+
+    document.getElementById("output").innerHTML =
+        "Final Rate: ₹ " + finalRate.toFixed(2) + "<br>" +
+        "Gold Value: ₹ " + goldValue.toFixed(2) + "<br>" +
+        "Making: ₹ " + makingCharges.toFixed(2) + "<br>" +
+        "GST: ₹ " + gst.toFixed(2) + "<br><br>" +
+        "Final Amount: ₹ " + finalAmount.toFixed(2);
+}
+</script>
+
+</body>
+</html>
